@@ -1,0 +1,26 @@
+<odoo noupdate="1">
+    <!-- Technical group: no privilege_id on purpose.
+         `res.groups.category_id` was removed in Odoo 19; the module category now
+         lives on `res.groups.privilege.category_id`. A group that used to sit in
+         `base.module_category_hidden` is simply declared without a privilege,
+         which is what the core itself does (see `base.group_no_one`). -->
+    <record id="group_time_parameter" model="res.groups">
+        <field name="name">Manage Time Parameters</field>
+    </record>
+    <record id="base_time_parameter_multi_company_rule" model="ir.rule">
+        <field name="name">Time Parameter: multi-company</field>
+        <field name="model_id" ref="model_base_time_parameter" />
+        <field name="global" eval="True" />
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+    <record id="base_time_parameter_version_multi_company_rule" model="ir.rule">
+        <field name="name">Time Parameter Version: multi-company</field>
+        <field name="model_id" ref="model_base_time_parameter_version" />
+        <field name="global" eval="True" />
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+</odoo>
